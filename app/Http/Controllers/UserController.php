@@ -12,7 +12,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        return inertia('User/Index');
+        return inertia('user/index');
     }
 
     /**
@@ -20,7 +20,7 @@ class UserController extends Controller
      */
     public function create()
     {
-        return inertia('User/Create');
+        return inertia('user/create');
     }
 
     /**
@@ -32,7 +32,7 @@ class UserController extends Controller
         // Logic to store the user would go here
         User::create(['name' => $name]);
 
-        return redirect()->route('user.index')->with('success', 'User created successfully.');
+        return redirect()->route('Users.index')->with('success', 'User created successfully.');
     }
 
     /**
@@ -62,7 +62,7 @@ class UserController extends Controller
         $user->name = $name;
         $user->save();
 
-        return redirect()->route('user.index')->with('success', 'User updated successfully.');
+        return redirect()->route('Users.index')->with('success', 'User updated successfully.');
     }
 
     /**
